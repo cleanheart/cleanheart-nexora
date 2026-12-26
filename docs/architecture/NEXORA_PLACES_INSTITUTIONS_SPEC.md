@@ -1,64 +1,91 @@
-# NEXORA Places & Institutions — Product/Architecture Specification
+# NEXORA Places & Institutions — স্থান ও প্রতিষ্ঠান: পণ্য ও স্থাপত্যের নকশা
 
-## Purpose
-A map-first, source-attributed directory of places of worship and educational institutions. It must combine verified institution profiles with a well-organized archive of statements and materials published by, or explicitly attributed to, those institutions.
+## ১. উদ্দেশ্য
+উপাসনালয় ও শিক্ষাপ্রতিষ্ঠানের জন্য মানচিত্রভিত্তিক, উৎস-উল্লেখসহ একটি তথ্যভান্ডার তৈরি করা। এতে থাকবে যাচাইকৃত প্রতিষ্ঠান-পরিচিতি এবং প্রতিষ্ঠান কর্তৃক প্রকাশিত বা নির্ভরযোগ্যভাবে সংশ্লিষ্ট বলে চিহ্নিত বক্তব্য, ঘোষণা ও প্রকাশনার সাজানো সংরক্ষণাগার।
 
-## Institution categories
-- Places of worship: mosques, madrasas' prayer facilities, temples, churches, pagodas, and other locally relevant worship places.
-- Education: schools, colleges, madrasas, universities, technical/vocational institutes, and other recognized learning institutions.
+## ২. প্রতিষ্ঠানের ধরন
+- উপাসনালয়: মসজিদ, মাদরাসার নামাজের স্থান, মন্দির, গির্জা, প্যাগোডা এবং স্থানীয়ভাবে প্রাসঙ্গিক অন্যান্য উপাসনালয়।
+- শিক্ষা প্রতিষ্ঠান: স্কুল, কলেজ, মাদরাসা, বিশ্ববিদ্যালয়, কারিগরি/বৃত্তিমূলক প্রতিষ্ঠান এবং অন্যান্য স্বীকৃত শিক্ষাকেন্দ্র।
 
-Categories must be extensible and locally configurable. Do not assume every institution is formally registered.
+প্রতিষ্ঠানের ধরন ভবিষ্যতে বাড়ানো এবং স্থানীয় প্রয়োজন অনুযায়ী সাজানোর সুযোগ থাকতে হবে। প্রতিটি প্রতিষ্ঠান আনুষ্ঠানিকভাবে নিবন্ধিত—এমন অনুমান করা যাবে না।
 
-## Map and discovery
-- Browse pins on an interactive map; search by country, division/state, district, sub-district/upazila, locality, institution name, category, and subject.
-- Support list/map toggle, filters, distance sorting when location permission is granted, and accessible text alternatives.
-- Every location record must carry coordinate provenance, geocoding source, verification status, and last-checked timestamp.
-- Never publish a private residence or sensitive location as an institution location without a legitimate public basis.
+## ৩. মানচিত্র ও অনুসন্ধান
+- ইন্টার‌্যাকটিভ মানচিত্রে চিহ্ন দেখে প্রতিষ্ঠান খোঁজা যাবে।
+- দেশ, বিভাগ/রাজ্য, জেলা, উপজেলা/উপজেলা-সমতুল্য এলাকা, মহল্লা/স্থানীয় এলাকা, প্রতিষ্ঠানের নাম, ধরন ও বিষয় দিয়ে অনুসন্ধান করা যাবে।
+- মানচিত্র ও তালিকা—দুইভাবে দেখার সুবিধা, বিভিন্ন ছাঁকনি এবং ব্যবহারকারী অবস্থান-অনুমতি দিলে দূরত্ব অনুযায়ী সাজানোর সুবিধা থাকবে।
+- মানচিত্রের পাশাপাশি পাঠযোগ্য তালিকা/বিকল্প বর্ণনা থাকতে হবে, যাতে সহায়ক প্রযুক্তি ব্যবহারকারীরাও তথ্য বুঝতে পারেন।
+- প্রতিটি অবস্থানের সঙ্গে স্থানাঙ্কের উৎস, মানচিত্রে অবস্থান নির্ধারণের পদ্ধতি, যাচাইয়ের অবস্থা এবং সর্বশেষ যাচাইয়ের তারিখ সংরক্ষণ করতে হবে।
+- বৈধ ও প্রকাশ্য ভিত্তি ছাড়া কোনো ব্যক্তিগত বাসস্থান বা সংবেদনশীল স্থানকে প্রতিষ্ঠানের অবস্থান হিসেবে প্রকাশ করা যাবে না।
 
-## Institution profile
-Store name and alternate names, institution type, public address, coordinates, contact channels, official website/social links, public opening/visiting hours where applicable, founding information (only when sourced), description, facilities/programs, language(s), and verification status.
-Allow an authorized institution representative to request ownership/claim verification. Claims require review; claiming does not automatically grant admin privileges.
+## ৪. প্রতিষ্ঠানের পরিচিতি
+প্রতিটি প্রতিষ্ঠানের জন্য সংরক্ষণ করা যাবে:
+- মূল নাম ও বিকল্প/প্রচলিত নাম;
+- প্রতিষ্ঠানের ধরন;
+- প্রকাশ্য ঠিকানা ও স্থানাঙ্ক;
+- প্রকাশ্য যোগাযোগের মাধ্যম;
+- সরকারি/প্রাতিষ্ঠানিক ওয়েবসাইট ও সামাজিক যোগাযোগমাধ্যমের সংযোগ;
+- প্রযোজ্য ক্ষেত্রে প্রকাশ্য খোলা বা দর্শনার্থী সময়;
+- নির্ভরযোগ্য উৎসে পাওয়া প্রতিষ্ঠাকালীন তথ্য;
+- পরিচিতি, সুযোগ-সুবিধা ও শিক্ষা/সেবামূলক কার্যক্রম;
+- ব্যবহৃত ভাষা;
+- যাচাইয়ের অবস্থা।
 
-## Statements, announcements, talks and media
-A chronological, searchable institution timeline may contain:
-- Official announcements and notices.
-- Public speeches, lectures, sermons/khutbahs, educational talks, event recordings, interviews, and public videos.
-- Published institutional positions or statements.
-Each item must distinguish the original publisher/speaker from the institution it is associated with. Store title, summary, publication/event date, capture date, language, media type, original source URL, publisher/author, transcript or caption where legally permitted, and provenance/verification status.
-Do not imply that an individual speaker represents the institution unless the source explicitly establishes that relationship. Clearly label third-party reports, user submissions, unverified claims, AI-generated summaries, and edited excerpts. Preserve source links and timestamps; do not fabricate quotations or transcripts.
+প্রতিষ্ঠানের অনুমোদিত প্রতিনিধি পরিচিতির মালিকানা দাবি করে যাচাইয়ের আবেদন করতে পারবেন। আবেদন পর্যালোচনা করতে হবে। পরিচিতির দাবি অনুমোদিত হলেই কাউকে প্রশাসনিক ক্ষমতা দেওয়া যাবে না।
 
-## Trust, moderation, privacy and legal controls
-- Use public, lawfully accessible sources or authorized submissions. Respect copyright, platform terms, privacy, and applicable local law.
-- No covert recording, private-message ingestion, doxxing, or bulk exposure of personal data.
-- Provide report, correction, takedown, and appeal workflows with an audit trail.
-- AI may classify, translate, transcribe, or summarize only with source traceability; label AI-generated outputs and require human review for sensitive or disputed content.
-- Religious content must be handled neutrally and respectfully; no ranking or endorsement of beliefs or institutions.
-- Institution verification, content verification, and source authenticity are separate statuses.
+## ৫. বক্তব্য, ঘোষণা, আলোচনা ও গণমাধ্যমের উপাদান
+প্রতিষ্ঠানের সময়ক্রমভিত্তিক ও অনুসন্ধানযোগ্য প্রকাশনা-তালিকায় থাকতে পারে:
+- প্রতিষ্ঠানের আনুষ্ঠানিক ঘোষণা ও নোটিশ;
+- প্রকাশ্য বক্তব্য, বক্তৃতা, ওয়াজ, খুতবা, শিক্ষামূলক আলোচনা, অনুষ্ঠান রেকর্ড, সাক্ষাৎকার ও প্রকাশ্য ভিডিও;
+- প্রতিষ্ঠানের প্রকাশিত অবস্থান বা বিবৃতি।
 
-## Data model (initial)
-Institution, InstitutionCategory, GeoLocation, InstitutionClaim, Source, Publication, MediaAsset, TranscriptSegment, Statement, Event, VerificationRecord, CorrectionRequest, ModerationCase, UserSubmission, AuditEvent.
-Use stable IDs, timestamps, locale/language fields, provenance links, and soft deletion/takedown states. Keep raw source material separate from derived summaries/translations.
+প্রতিটি উপাদানে মূল প্রকাশক/বক্তা এবং যে প্রতিষ্ঠানের সঙ্গে উপাদানটি যুক্ত—এই দুই পরিচয় আলাদা করে দেখাতে হবে। সংরক্ষণযোগ্য তথ্য:
+- শিরোনাম ও সংক্ষিপ্তসার;
+- প্রকাশের তারিখ বা অনুষ্ঠানের তারিখ;
+- তথ্য সংগ্রহের তারিখ;
+- ভাষা ও গণমাধ্যমের ধরন;
+- মূল উৎসের ঠিকানা;
+- প্রকাশক/লেখক/বক্তার পরিচয়;
+- আইনসম্মত হলে প্রতিলিপি বা ক্যাপশন;
+- উৎস-পরিচয় ও যাচাইয়ের অবস্থা।
 
-## Product placement and repository boundary
-- Education-facing discovery, map UI, public institution profiles, educational institution content, saved places, and learning-related discovery belong in NEXORA EDUCATION.
-- Shared identity, source/provenance policy, moderation primitives, audit, security, data governance, and privileged administration belong behind NEXORA CORE APIs.
-- No direct CORE database credentials or privileged admin capabilities in the EDUCATION client.
-- Final service/API ownership and repository placement must be documented in versioned contracts before implementation.
+প্রমাণ ছাড়া কোনো ব্যক্তিকে প্রতিষ্ঠানের প্রতিনিধি হিসেবে দেখানো যাবে না। তৃতীয় পক্ষের প্রতিবেদন, ব্যবহারকারীর জমা দেওয়া তথ্য, অযাচাইকৃত দাবি, কৃত্রিম বুদ্ধিমত্তা দিয়ে তৈরি সারাংশ/অনুবাদ এবং সম্পাদিত অংশ—সবকিছুর পরিচয় স্পষ্টভাবে দেখাতে হবে। মূল উৎসের সংযোগ ও প্রযোজ্য সময়চিহ্ন অক্ষুণ্ণ রাখতে হবে। কোনো উদ্ধৃতি বা বক্তব্যের প্রতিলিপি বানিয়ে লেখা যাবে না।
 
-## Delivery phases (estimates; dependent on data access and staffing)
-1. Requirements, taxonomy, legal/source policy, and data schema: 3–5 working days.
-2. Read-only map/list prototype using a small, openly licensed or manually verified sample dataset: 1–2 weeks.
-3. Institution profiles, search/filtering, claim/review flow: 2–3 weeks.
-4. Source-attributed publication timeline and moderation/correction workflow: 2–4 weeks.
-5. Localization, accessibility, privacy/security, QA and pilot: 2–3 weeks.
-These are planning estimates, not delivery guarantees. A nationwide complete directory cannot be promised without reliable datasets, licensing, verification capacity, and ongoing maintenance.
+## ৬. আস্থা, পর্যালোচনা, গোপনীয়তা ও আইনগত সুরক্ষা
+- কেবল প্রকাশ্যে ও আইনসম্মতভাবে পাওয়া উৎস অথবা অনুমোদিত জমা দেওয়া তথ্য ব্যবহার করা যাবে।
+- কপিরাইট, প্ল্যাটফর্মের শর্ত, ব্যক্তিগত গোপনীয়তা এবং প্রযোজ্য স্থানীয় আইন মানতে হবে।
+- গোপনে রেকর্ডিং, ব্যক্তিগত বার্তা সংগ্রহ, ব্যক্তিগত তথ্য প্রকাশ করে হয়রানি এবং ব্যক্তিগত তথ্যের ব্যাপক উন্মুক্তকরণ নিষিদ্ধ।
+- ভুল তথ্যের অভিযোগ, সংশোধন, অপসারণের আবেদন ও আপিলের ব্যবস্থা এবং প্রতিটি প্রশাসনিক পদক্ষেপের নিরীক্ষা-রেকর্ড থাকতে হবে।
+- কৃত্রিম বুদ্ধিমত্তা উৎস-সংযোগ বজায় রেখে শ্রেণিবিন্যাস, অনুবাদ, বক্তব্য-লিখিত রূপান্তর বা সারাংশ তৈরি করতে পারবে। এ ধরনের ফলাফলকে কৃত্রিম বুদ্ধিমত্তা-উৎপন্ন বলে চিহ্নিত করতে হবে; সংবেদনশীল বা বিতর্কিত বিষয়ে প্রকাশের আগে মানুষের পর্যালোচনা আবশ্যক।
+- ধর্মীয় বিষয় নিরপেক্ষ ও সম্মানজনকভাবে উপস্থাপন করতে হবে। কোনো ধর্ম, বিশ্বাস বা প্রতিষ্ঠানকে র‌্যাঙ্কিং বা অনুমোদন দেওয়া যাবে না।
+- প্রতিষ্ঠান যাচাই, প্রকাশিত তথ্য যাচাই এবং উৎসের সত্যতা—তিনটি আলাদা যাচাই-অবস্থা হিসেবে রাখতে হবে।
 
-## Acceptance criteria
-- Map pins and list entries resolve to the same institution record.
-- Every public statement/media item has a visible source and attribution status.
-- Unverified user submissions are visibly marked and cannot appear as verified facts.
-- Institution verification is not conflated with content/source verification.
-- Users can report inaccurate locations and request corrections/takedowns.
-- AI summaries/translations are labelled and traceable to source items.
-- No paid API, data licensing, hosting, or service is activated without Project Owner approval.
-- No production deployment or merge is implied by this specification.
+## ৭. প্রাথমিক তথ্য-সংরক্ষণ কাঠামো
+প্রাথমিকভাবে প্রয়োজন হতে পারে: Institution, InstitutionCategory, GeoLocation, InstitutionClaim, Source, Publication, MediaAsset, TranscriptSegment, Statement, Event, VerificationRecord, CorrectionRequest, ModerationCase, UserSubmission এবং AuditEvent।
+
+প্রতিটি রেকর্ডে স্থায়ী পরিচিতি নম্বর, সময়, ভাষা/অঞ্চল, উৎস-সংযোগ এবং প্রয়োজনীয় যাচাই-তথ্য রাখতে হবে। মূল উৎসের উপাদানকে কৃত্রিম বুদ্ধিমত্তা-উৎপন্ন সারাংশ ও অনুবাদ থেকে আলাদা রাখতে হবে। অপসারণ বা প্রত্যাহারের ক্ষেত্রেও প্রয়োজনীয় নিরীক্ষা-তথ্য সংরক্ষণ করতে হবে।
+
+## ৮. অ্যাপ ও রিপোজিটরির দায়িত্বসীমা
+- NEXORA EDUCATION-এ থাকবে ব্যবহারকারীর জন্য অনুসন্ধান, মানচিত্র, প্রকাশ্য প্রতিষ্ঠান-পরিচিতি, শিক্ষা-প্রতিষ্ঠানের প্রকাশনা, সংরক্ষিত স্থান এবং শেখার সঙ্গে সম্পর্কিত আবিষ্কার-সুবিধা।
+- NEXORA CORE-এর সুরক্ষিত এপিআইয়ের পেছনে থাকবে অভিন্ন আস্থা-নীতি, উৎস-পরিচয় নীতি, পর্যালোচনা ও নিয়ন্ত্রণের ভিত্তি, নিরীক্ষা, নিরাপত্তা, তথ্য-শাসন এবং বিশেষ প্রশাসনিক ক্ষমতা।
+- EDUCATION অ্যাপের ভেতরে CORE-এর সরাসরি ডেটাবেস পরিচয়পত্র বা বিশেষ প্রশাসনিক ক্ষমতা রাখা যাবে না।
+- কাজ শুরু করার আগে সংস্করণ-নিয়ন্ত্রিত চুক্তিতে সেবা ও এপিআইয়ের মালিকানা, দায়িত্ব এবং তথ্য আদান-প্রদানের নিয়ম লিখতে হবে।
+
+## ৯. কাজের ধাপ ও আনুমানিক সময়
+এগুলো পরিকল্পনার হিসাব; নিশ্চিত সময়সীমা নয়। তথ্যের উৎস, অনুমতি ও জনবল অনুযায়ী সময় বদলাতে পারে।
+১. চাহিদা, শ্রেণিবিন্যাস, আইনগত/উৎসনীতি ও তথ্য-কাঠামো: ৩–৫ কর্মদিবস।
+২. সীমিত, উন্মুক্ত লাইসেন্সযুক্ত অথবা হাতে যাচাই করা নমুনা তথ্য দিয়ে শুধু-পাঠযোগ্য মানচিত্র/তালিকা নমুনা: ১–২ সপ্তাহ।
+৩. প্রতিষ্ঠানের পরিচিতি, অনুসন্ধান/ছাঁকনি, পরিচিতির দাবি ও পর্যালোচনা: ২–৩ সপ্তাহ।
+৪. উৎস-উল্লেখসহ প্রকাশনা-সময়সূচি এবং পর্যালোচনা/সংশোধন ব্যবস্থা: ২–৪ সপ্তাহ।
+৫. ভাষা-স্থানীয়করণ, সহজপ্রবেশ্যতা, গোপনীয়তা/নিরাপত্তা, পরীক্ষা ও সীমিত পরীক্ষামূলক চালু: ২–৩ সপ্তাহ।
+
+বিশ্বস্ত তথ্যভান্ডার, ব্যবহারের অনুমতি, যাচাইয়ের সক্ষমতা এবং নিয়মিত হালনাগাদ ছাড়া দেশব্যাপী সম্পূর্ণ ডিরেক্টরি দেওয়ার প্রতিশ্রুতি দেওয়া যাবে না।
+
+## ১০. গ্রহণযোগ্যতার শর্ত
+- মানচিত্রের চিহ্ন ও তালিকার সারি একই প্রতিষ্ঠানের রেকর্ডে নিয়ে যাবে।
+- প্রতিটি প্রকাশ্য বক্তব্য/গণমাধ্যমের উপাদানে দৃশ্যমান উৎস ও পরিচয়/যাচাইয়ের অবস্থা থাকবে।
+- ব্যবহারকারীর অযাচাইকৃত জমা দেওয়া তথ্যকে স্পষ্টভাবে অযাচাইকৃত দেখাতে হবে; যাচাইকৃত তথ্য হিসেবে দেখানো যাবে না।
+- প্রতিষ্ঠান যাচাইকে বিষয়বস্তু বা উৎস যাচাইয়ের সঙ্গে এক করে দেখা যাবে না।
+- ভুল অবস্থান জানানো, সংশোধন ও অপসারণের আবেদন করার সুযোগ থাকতে হবে।
+- কৃত্রিম বুদ্ধিমত্তার সারাংশ/অনুবাদ চিহ্নিত এবং মূল উৎসের সঙ্গে সংযুক্ত থাকবে।
+- প্রকল্প-মালিকের অনুমতি ছাড়া কোনো অর্থপ্রদত্ত এপিআই, তথ্য-লাইসেন্স, হোস্টিং বা সেবা চালু করা যাবে না।
+- এই নথি কোনো উৎপাদন-পরিবেশে প্রকাশ, সংযুক্তিকরণ বা চালুর অনুমতি নয়।
