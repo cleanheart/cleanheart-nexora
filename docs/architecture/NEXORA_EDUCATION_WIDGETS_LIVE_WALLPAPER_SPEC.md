@@ -1,137 +1,129 @@
-# NEXORA Education — Widgets & Live Wallpapers Product/Technical Specification
+# NEXORA শিক্ষা — অ্যাপ উইজেট ও জীবন্ত ওয়ালপেপার: পণ্য ও প্রযুক্তিগত নকশা
 
-**Status:** Draft for Project Owner review  
-**Owner:** Project Owner  
-**Architecture lead:** ChatGPT  
-**Education implementation lead:** Khushi  
-**Budget constraint:** BDT 0 initial budget; free tiers only unless explicitly approved.
+**অবস্থা:** প্রকল্প-মালিকের পর্যালোচনার জন্য খসড়া  
+**মালিক:** প্রকল্প-মালিক  
+**স্থাপত্যের দায়িত্ব:** ChatGPT  
+**শিক্ষা অ্যাপ নির্মাণের দায়িত্ব:** খুশি  
+**প্রাথমিক বাজেট:** ০ টাকা; স্পষ্ট অনুমতি ছাড়া শুধু বিনামূল্যের সেবা
 
-## 1. Product intent
+## ১. উদ্দেশ্য
+NEXORA-তে এমন ব্যক্তিগতকরণ-সুবিধা যোগ করা, যা শেখাকে ব্যবহারকারীর দৈনন্দিন জীবনে দৃশ্যমান ও অভ্যাসে পরিণত করবে। তবে এগুলো যেন অপ্রয়োজনীয় বিভ্রান্তি, অতিরিক্ত তথ্য সংগ্রহ, ব্যাটারি ক্ষয় বা অপরীক্ষিত কৃত্রিম বুদ্ধিমত্তার প্রকাশনার কারণ না হয়।
 
-Add an education-focused personalization layer to NEXORA. Widgets and live wallpapers should make learning visible and habitual without turning the app into a distraction, collecting unnecessary data, draining batteries, or publishing unreviewed AI content.
+এই নথি NEXORA CORE-এর স্থাপত্য ও পণ্য-চুক্তির অংশ। ব্যবহারকারীর সামনে দৃশ্যমান প্রকৃত সুবিধাগুলো আলাদা NEXORA EDUCATION রিপোজিটরিতে তৈরি হবে।
 
-This specification belongs to NEXORA CORE as an architecture/product contract. The actual user-facing implementation belongs only in the separate NEXORA EDUCATION repository.
+## ২. অ্যাপ উইজেটের তালিকা
 
-## 2. Widget catalogue
+### প্রাথমিক সংস্করণের সম্ভাব্য উইজেট
+১. **আজকের পড়াশোনা** — আজকের সময়সূচি, পরবর্তী পাঠ এবং ব্যবহারকারীর নির্ধারিত স্মরণ করানো।  
+২. **শেখার ধারাবাহিকতা** — টানা কত দিন শেখার কাজ হয়েছে; ব্যর্থতার জন্য লজ্জা বা চাপ সৃষ্টি করা যাবে না।  
+৩. **দৈনিক লক্ষ্য** — ব্যবহারকারীর নির্ধারিত পড়ার সময় বা পাঠ-লক্ষ্যের অগ্রগতি।  
+৪. **আজকের শব্দ** — শব্দ, অর্থ, উচ্চারণ/উচ্চারণ-লিখন এবং প্রয়োজনীয় উৎস-পরিচয়।  
+৫. **দ্রুত কুইজ** — বয়স-উপযোগী একটি ছোট প্রশ্ন; উত্তর দিলে ব্যাখ্যার জন্য অ্যাপ খুলবে।  
+৬. **কোর্সের অগ্রগতি** — ব্যবহারকারী যে কোর্স অনুসরণ করছেন তার অগ্রগতি।  
+৭. **পড়ার স্মরণবার্তা** — ব্যবহারকারীর নিজের নির্ধারিত স্থানীয় স্মরণবার্তা; বিজ্ঞপ্তি ঐচ্ছিক।  
+৮. **কৃত্রিম বুদ্ধিমত্তার পড়ার পরামর্শ** — উৎসযুক্ত অথবা স্পষ্টভাবে কৃত্রিম বুদ্ধিমত্তা-তৈরি বলে চিহ্নিত, পর্যালোচনা ও অনুমোদন-নিয়ন্ত্রিত উপাদান।
 
-### MVP candidates
-1. **Today's Learning** — today's timetable, next lesson and a user-configured reminder.
-2. **Learning Streak** — consecutive active learning days, with no shame-based messaging.
-3. **Daily Goal** — progress toward a user-selected study-time or lesson goal.
-4. **Word of the Day** — vocabulary with definition, pronunciation/transliteration where appropriate, and source/provenance.
-5. **Quick Quiz** — one short, age-appropriate question; answer opens the app for explanation.
-6. **Course Progress** — progress for a course the user explicitly follows.
-7. **Study Reminder** — local, user-configured reminder; notifications are opt-in.
-8. **AI Study Tip** — only sourced or clearly labelled generated content, moderated and approval-controlled.
+### উইজেট তৈরির নীতি
+- ব্যবহারকারী নিজে উইজেট যোগ, বাদ, আকার পরিবর্তন ও কনফিগার করতে পারবেন।
+- ফোনের লক-স্ক্রিন বা হোম-স্ক্রিনে অল্প তথ্য দেখাতে হবে। ব্যক্তিগত নম্বর, বার্তা বা সংবেদনশীল শিক্ষার রেকর্ড পূর্বনির্ধারিতভাবে দেখানো যাবে না।
+- প্রাথমিক সংস্করণে বিজ্ঞাপন থাকবে না।
+- ধারাবাহিকতা ভেঙে গেলে ভয় দেখানো, চাপ সৃষ্টি করা বিজ্ঞপ্তি বা ব্যবহারকারীকে প্রভাবিত করার কৌশল ব্যবহার করা যাবে না।
+- লেখা বিকল্প, পাঠযোগ্য রঙের বৈপরীত্য, বড়-ছোট করা যায় এমন অক্ষর এবং একাধিক ভাষার প্রস্তুতি থাকতে হবে।
+- ইন্টারনেট না থাকলে বা নতুন তথ্য আনা না গেলে উইজেট যেন স্বাভাবিকভাবে সীমিত তথ্য দেখাতে পারে।
 
-### Widget principles
-- User chooses which widgets to add, remove, resize or configure.
-- Show minimal information on lock/home screens; do not expose private grades, messages or sensitive learning records by default.
-- No ads in the initial MVP.
-- Avoid streak-loss pressure, manipulative notifications and dark patterns.
-- Provide text alternatives, readable contrast, scalable typography and localization-ready strings.
-- Widgets should degrade gracefully when offline or when data refresh is unavailable.
+## ৩. জীবন্ত ওয়ালপেপারের প্রাথমিক বিষয়
+- মহাকাশ ও জ্যোতির্বিজ্ঞান: গ্রহ, কক্ষপথ, নক্ষত্রমণ্ডল ও শান্ত মহাজাগতিক দৃশ্য।
+- গণিত: সূক্ষ্ম জ্যামিতিক নকশা ও সূত্র-অনুপ্রাণিত দৃশ্য।
+- বিজ্ঞান: পরমাণু, পদার্থবিজ্ঞান ও রসায়নভিত্তিক শিক্ষামূলক নকশা।
+- ভাষা শিক্ষা: পর্যায়ক্রমে শব্দ বা লিপিভিত্তিক দৃশ্য; ভাষাগত শুদ্ধতা যাচাই করতে হবে।
+- প্রকৃতি ও পরিবেশ: পরিবেশগত চক্র ও জীববৈচিত্র্যভিত্তিক শিক্ষামূলক দৃশ্য।
 
-## 3. Live wallpaper catalogue
+### চলাচল ও কার্যক্ষমতার নীতি
+- শুরুতে শান্ত ও কম নড়াচড়ার দৃশ্য ব্যবহার করতে হবে; অ্যানিমেশনের মাত্রা ব্যবহারকারী নিয়ন্ত্রণ করবেন।
+- স্থির দৃশ্য, বিরতি এবং কম-নড়াচড়া পছন্দের সুবিধা থাকতে হবে।
+- সম্ভব হলে ফোনে সংরক্ষিত উপাদান ও নির্দিষ্ট নিয়মে চলা অ্যানিমেশন ব্যবহার করতে হবে; সারাক্ষণ ইন্টারনেট লাগবে না।
+- প্রাথমিক সংস্করণে ফোনে বা পেছনে সারাক্ষণ কৃত্রিম বুদ্ধিমত্তা দিয়ে নতুন ওয়ালপেপার তৈরি করা যাবে না।
+- ফোনের ব্যাটারি-সাশ্রয়ী অবস্থা ও অ্যাপের দৃশ্যমানতার নিয়ম মানতে হবে; পর্দায় না থাকলে অপ্রয়োজনীয় রেন্ডারিং বন্ধ করতে হবে।
+- ডাউনলোডের আকার সীমিত রাখতে হবে এবং শুধু ওয়াই-ফাই দিয়ে উপাদান নামানোর বিকল্প দিতে হবে।
+- মাইক্রোফোন, পরিচিতি তালিকা, অবস্থান বা অপ্রাসঙ্গিক কোনো অনুমতি নেওয়া যাবে না।
 
-### Initial themes
-- Space and astronomy: planets, orbits, constellations and calm celestial scenes.
-- Mathematics: subtle geometric patterns and formula-inspired visuals.
-- Science: atom-inspired and physics/chemistry educational motifs.
-- Language learning: rotating vocabulary or script-inspired visual motifs, with correctness review.
-- Nature and environment: educational ecological cycles and biodiversity themes.
+## ৪. বিভিন্ন প্ল্যাটফর্মে বাস্তব সক্ষমতা
 
-### Interaction and performance
-- Start with calm, low-motion scenes; user controls animation intensity.
-- Provide static mode, pause mode and reduced-motion support.
-- Prefer local assets and deterministic animations; do not require continuous network access.
-- No continuous AI generation on-device or in the background for the MVP.
-- Respect system battery saver and platform lifecycle callbacks; stop rendering when not visible.
-- Keep download size bounded and offer Wi-Fi-only asset downloads.
-- No microphone, contacts, location or unrelated permissions.
-
-## 4. Platform capability matrix
-
-| Capability | Android | iOS | Web/PWA |
+| সুবিধা | অ্যান্ড্রয়েড | আইওএস | ওয়েব/পিডব্লিউএ |
 |---|---|---|---|
-| Home-screen widgets | Native App Widgets | WidgetKit | Installable PWA shortcuts/limited platform surfaces; in-app widgets |
-| Live wallpaper | Native live wallpaper service on supported Android versions/devices | No equivalent general-purpose third-party live wallpaper API | Animated in-app/PWA backgrounds only; not OS-level wallpaper |
-| Notifications | Opt-in local/push | Opt-in local/push | Permission- and browser-dependent |
-| Offline | Local cache and widget snapshots | Timeline/cache constraints | Service worker/cache constraints |
+| হোম-স্ক্রিন উইজেট | ফোনের নিজস্ব অ্যাপ-উইজেট | উইজেটকিট | ইনস্টলযোগ্য ওয়েব অ্যাপের সীমিত সুবিধা ও অ্যাপের ভেতরের উইজেট |
+| জীবন্ত ওয়ালপেপার | সমর্থিত অ্যান্ড্রয়েডে নিজস্ব জীবন্ত ওয়ালপেপার সেবা | সাধারণ তৃতীয় পক্ষের অ্যাপের জন্য অ্যান্ড্রয়েডের সমতুল্য ব্যবস্থা নেই | অ্যাপ/ওয়েব অ্যাপের ভেতরে চলমান পটভূমি; ফোনের অপারেটিং সিস্টেমের ওয়ালপেপার নয় |
+| বিজ্ঞপ্তি | ব্যবহারকারীর অনুমতিসাপেক্ষ স্থানীয়/পুশ বিজ্ঞপ্তি | ব্যবহারকারীর অনুমতিসাপেক্ষ স্থানীয়/পুশ বিজ্ঞপ্তি | ব্রাউজার ও অনুমতিনির্ভর |
+| ইন্টারনেট ছাড়া ব্যবহার | স্থানীয় ক্যাশ ও উইজেটের সংরক্ষিত তথ্য | সিস্টেমের সময়সূচি ও ক্যাশের সীমা | সার্ভিস ওয়ার্কার/ক্যাশের সীমা |
 
-Do not market Android live wallpapers as available on iOS. Keep platform-specific adapters behind a shared education-widget data model.
+আইওএসে অ্যান্ড্রয়েডের মতো জীবন্ত ওয়ালপেপার আছে—এমন প্রচার করা যাবে না। বিভিন্ন প্ল্যাটফর্মে আলাদা সংযোগ-ব্যবস্থা থাকবে, তবে শিক্ষামূলক উইজেটের তথ্য-কাঠামো যথাসম্ভব অভিন্ন রাখা হবে।
 
-## 5. Suggested architecture
+## ৫. প্রস্তাবিত প্রযুক্তিগত কাঠামো
+- `packages/education-widget-contracts`: উইজেটের তথ্য ও ওয়ালপেপারের বর্ণনার সংস্করণ-নিয়ন্ত্রিত কাঠামো।
+- `apps/web`: প্রতিক্রিয়াশীল ওয়েব অ্যাপ এবং ওয়েব/পিডব্লিউএ উইজেট।
+- `apps/android`: অ্যান্ড্রয়েডের নিজস্ব উইজেট ও জীবন্ত ওয়ালপেপার সংযোগ।
+- `apps/ios`: উইজেটকিট সংযোগ; অ্যান্ড্রয়েড-ধাঁচের জীবন্ত ওয়ালপেপারের প্রতিশ্রুতি নয়।
+- `services/education-content`: অনুমোদিত সময়সূচি, শব্দ, কুইজ ও কোর্সের সারাংশ।
+- `services/ai-content`: পর্যালোচনা ও মানুষের অনুমোদনসাপেক্ষে তৈরি পড়ার পরামর্শ।
+- CORE কেবল নথিভুক্ত ও পরিচয়-যাচাইকৃত এপিআই দেবে। EDUCATION-কে CORE-এর গোপন পরিচয়পত্র বা সরাসরি ডেটাবেস-প্রবেশাধিকার দেওয়া যাবে না।
 
-- packages/education-widget-contracts: versioned schemas for widget payloads and wallpaper metadata.
-- apps/web: responsive app and in-app/PWA widgets.
-- apps/android: native Android widgets and live wallpaper integration.
-- apps/ios: WidgetKit integration; no Android-style live wallpaper promise.
-- services/education-content: approved schedules, vocabulary, quiz and course summaries.
-- services/ai-content: generated study tips behind moderation and human approval.
-- CORE exposes only documented, authenticated APIs. EDUCATION receives no CORE secrets or direct database credentials.
+### উইজেটের তথ্যের প্রস্তাবিত ঘর
+- `schemaVersion` — তথ্য-কাঠামোর সংস্করণ
+- `widgetType` — উইজেটের ধরন
+- `userScopedSubject` — নির্দিষ্ট ব্যবহারকারীর বিষয়
+- `title` — শিরোনাম
+- `body` — মূল লেখা
+- `displayValue` — প্রদর্শিত মান
+- `updatedAt` — সর্বশেষ হালনাগাদের সময়
+- `expiresAt` — তথ্যের মেয়াদ শেষ হওয়ার সময়
+- `sourceLabel` — উৎসের পরিচয়
+- `contentStatus` — অনুমোদিত, পুরোনো বা ইন্টারনেটবিহীন অবস্থা
+- `deepLink` — অ্যাপের নির্দিষ্ট পাতায় যাওয়ার সংযোগ
 
-Suggested widget payload fields:
-- schemaVersion
-- widgetType
-- userScopedSubject
-- title
-- body
-- displayValue
-- updatedAt
-- expiresAt
-- sourceLabel
-- contentStatus (approved, stale, offline)
-- deepLink
+উইজেটের তথ্যের মধ্যে গোপন পরিচয়পত্র, ব্যক্তিগত বার্তা, শিক্ষার্থীর পূর্ণ রেকর্ড বা গোপন পর্যালোচনা-তথ্য রাখা যাবে না।
 
-Never include credentials, private messages, full student records or hidden moderation metadata in widget payloads.
+## ৬. গোপনীয়তা, নিরাপত্তা ও শিশু-সুরক্ষা
+- নির্বাচিত উইজেটের জন্য যতটুকু তথ্য প্রয়োজন, শুধু ততটুকুই সংগ্রহ করতে হবে।
+- শিক্ষার্থীর ব্যক্তিগত তথ্য পূর্বনির্ধারিতভাবে গোপন থাকবে।
+- অপ্রাপ্তবয়স্কদের সামাজিক ও কৃত্রিম বুদ্ধিমত্তাভিত্তিক সুবিধা চালুর আগে অভিভাবক-উপযোগী ও বয়স-উপযোগী সুরক্ষা তৈরি করতে হবে।
+- কৃত্রিম বুদ্ধিমত্তা-তৈরি শিক্ষাসামগ্রীকে চিহ্নিত, প্রয়োজনমতো উৎস-যাচাইকৃত, পর্যালোচিত এবং ব্যাপকভাবে প্রকাশের আগে মানুষের অনুমোদিত হতে হবে।
+- অভিযোগ, আড়াল এবং বন্ধ করার নিয়ন্ত্রণ দিতে হবে।
+- সংবেদনশীল বৈশিষ্ট্য অনুমান করা বা শিক্ষাগত ফলাফল বিজ্ঞাপনের লক্ষ্য নির্ধারণে ব্যবহার করা যাবে না।
+- প্রশাসনিক অনুমোদন ও বিষয়বস্তু পরিবর্তনের নিরীক্ষা-রেকর্ড রাখতে হবে; তবে জনসাধারণের অ্যাপে গোপন নিরীক্ষা-তথ্য প্রকাশ করা যাবে না।
 
-## 6. Privacy, safety and child protection
+## ৭. কাজের ধাপ ও আনুমানিক সময়
+এগুলো পরিকল্পনার সময়; নিশ্চয়তা নয়। মনোযোগী কাজ, সময়মতো সিদ্ধান্ত, রিপোজিটরিতে প্রবেশাধিকার এবং বড় বাধা না থাকার ভিত্তিতে হিসাব করা হয়েছে।
 
-- Collect the minimum data required for the selected widget.
-- Private-by-default display for student-specific information.
-- Guardian/age-appropriate safeguards must be designed before enabling social or AI features for minors.
-- AI-generated learning material must be labelled, checked for provenance where applicable, moderated and human-approved before broad distribution.
-- Provide report, hide and disable controls.
-- Do not infer sensitive traits or use educational performance for ad targeting.
-- Keep audit events for administrative approvals and content changes without exposing audit internals to public clients.
-
-## 7. Delivery sequence and estimates
-
-Estimates are planning ranges, not promises. They assume focused work, timely owner decisions, repository access and no major integration blockers.
-
-| Stage | Deliverable | Estimate |
+| ধাপ | কাজের ফল | আনুমানিক সময় |
 |---|---|---:|
-| 0 | Owner approves product scope and repository boundaries | 1–2 days |
-| 1 | Education PRD, user journeys, accessibility and safety requirements | 3–5 working days |
-| 2 | Private education repo, branch protection, CI and project skeleton | 2–4 working days |
-| 3 | Responsive education web prototype | 1–2 weeks |
-| 4 | Auth/profile/feed/community/course MVP and API integration | 2–4 weeks |
-| 5 | Education AI teacher profiles and moderated approval workflow | 2–3 weeks |
-| 6 | Web/PWA widget MVP and widget contract | 1–2 weeks |
-| 7 | Android native widgets | 1–2 weeks |
-| 8 | Android live wallpaper prototype | 2–4 weeks |
-| 9 | iOS WidgetKit adaptation | 1–2 weeks after Apple build/signing access |
-| 10 | Security, accessibility, performance, device QA and release readiness | 2–3 weeks |
+| ০ | প্রকল্প-মালিকের কাছ থেকে পণ্যের পরিধি ও রিপোজিটরির দায়িত্বসীমা অনুমোদন | ১–২ দিন |
+| ১ | শিক্ষা পণ্যের প্রয়োজন, ব্যবহারকারীর কাজের ধারা, সহজপ্রবেশ্যতা ও নিরাপত্তার শর্ত | ৩–৫ কর্মদিবস |
+| ২ | ব্যক্তিগত শিক্ষা রিপোজিটরি, শাখা-সুরক্ষা, স্বয়ংক্রিয় পরীক্ষা ও প্রাথমিক প্রকল্প কাঠামো | ২–৪ কর্মদিবস |
+| ৩ | প্রতিক্রিয়াশীল শিক্ষা ওয়েব নমুনা | ১–২ সপ্তাহ |
+| ৪ | প্রবেশ, পরিচিতি, ফিড, কমিউনিটি, কোর্স ও এপিআই সংযোগের প্রাথমিক সংস্করণ | ২–৪ সপ্তাহ |
+| ৫ | বিষয়ভিত্তিক কৃত্রিম বুদ্ধিমত্তার শিক্ষক-পরিচিতি ও নিয়ন্ত্রিত অনুমোদন ব্যবস্থা | ২–৩ সপ্তাহ |
+| ৬ | ওয়েব/পিডব্লিউএ উইজেটের প্রাথমিক সংস্করণ ও তথ্য-চুক্তি | ১–২ সপ্তাহ |
+| ৭ | অ্যান্ড্রয়েডের নিজস্ব উইজেট | ১–২ সপ্তাহ |
+| ৮ | অ্যান্ড্রয়েড জীবন্ত ওয়ালপেপারের নমুনা | ২–৪ সপ্তাহ |
+| ৯ | আইওএস উইজেটকিট রূপান্তর | অ্যাপল নির্মাণ/স্বাক্ষর-পরিবেশ পাওয়ার পর ১–২ সপ্তাহ |
+| ১০ | নিরাপত্তা, সহজপ্রবেশ্যতা, গতি, বিভিন্ন যন্ত্রে পরীক্ষা ও প্রকাশ-প্রস্তুতি | ২–৩ সপ্তাহ |
 
-A focused MVP estimate is approximately 10–16 weeks, with platform-native wallpaper and iOS distribution potentially extending the schedule. Work can overlap only where contracts are stable and independent.
+মনোযোগীভাবে কাজ হলে প্রাথমিক ব্যবহারযোগ্য সংস্করণের মোট পরিকল্পনা প্রায় ১০–১৬ সপ্তাহ। বিভিন্ন প্ল্যাটফর্মের নিজস্ব ওয়ালপেপার এবং আইওএসে বিতরণ-প্রক্রিয়ার কারণে সময় বাড়তে পারে। তথ্য-চুক্তি স্থির না হলে একাধিক কাজ সমান্তরালে শুরু করা যাবে না।
 
-## 8. Acceptance criteria
+## ৮. কাজ গ্রহণের শর্ত
+- কোনো উইজেট বা ওয়ালপেপার সরাসরি CORE ডেটাবেস পড়বে না।
+- সব এপিআই-চুক্তির সংস্করণ ও নথি থাকবে।
+- ব্যবহারকারী প্রতিটি উইজেট, বিজ্ঞপ্তির ধরন ও অ্যানিমেশন বন্ধ করতে পারবেন।
+- ইন্টারনেটবিহীন, পুরোনো তথ্য এবং অনুমতি না পাওয়া অবস্থার যথাযথ ব্যবস্থা থাকবে।
+- অ্যান্ড্রয়েডের জীবন্ত ওয়ালপেপার পর্দায় দৃশ্যমান না থাকলে অপ্রয়োজনীয় কাজ বন্ধ করবে এবং ব্যাটারি-সাশ্রয়ী নিয়ম মানবে।
+- আইওএসের সুবিধাকে উইজেটকিট হিসেবে বর্ণনা করতে হবে; অ্যান্ড্রয়েডের মতো জীবন্ত ওয়ালপেপার বলা যাবে না।
+- অপর্যালোচিত কৃত্রিম বুদ্ধিমত্তা-তৈরি উপাদানকে যাচাইকৃত সত্য হিসেবে দেখানো যাবে না।
+- তথ্য-কাঠামো যাচাই, গোপনীয়তার সীমা এবং প্ল্যাটফর্মভিত্তিক কাজের নিয়মের স্বয়ংক্রিয় পরীক্ষা থাকতে হবে।
+- যন্ত্র ও অপারেটিং সিস্টেমের সংস্করণ উল্লেখ করে হাতে করা পরীক্ষার রেকর্ড রাখতে হবে। প্রমাণ ছাড়া কোনো পরীক্ষাকে সফল বলা যাবে না।
 
-- No widget or wallpaper feature reads CORE databases directly.
-- All API contracts are versioned and documented.
-- User can disable each widget, notification category and animation.
-- Offline, stale-data and permission-denied states are handled.
-- Android live wallpaper stops work when not visible and respects battery-saving settings.
-- iOS scope is accurately described as WidgetKit widgets, not Android-style live wallpapers.
-- No unreviewed AI-generated content is shown as verified fact.
-- Automated tests cover schema validation, privacy boundaries and platform-specific lifecycle behavior.
-- Manual QA is recorded by device/OS version; no PASS is claimed without evidence.
-
-## 9. Immediate next actions
-
-1. Project Owner creates cleanheart/nexora-education as a Private repository because the currently connected GitHub toolset does not expose repository creation.
-2. Khushi starts only after access is granted, on feat/education-m001-foundation; no direct commits to main.
-3. Khushi delivers the responsive education UI prototype and documents widget entry points; native widget/wallpaper work follows after the data contract is approved.
-4. ChatGPT maintains the CORE-side API/security contract and independently reviews integration.
-5. No paid service, public visibility change, merge, release or production deployment without explicit owner approval.
+## ৯. অবিলম্বে করণীয়
+১. প্রকল্প-মালিক `cleanheart/nexora-education` নামে একটি ব্যক্তিগত GitHub রিপোজিটরি তৈরি করবেন। বর্তমানে সংযুক্ত GitHub ব্যবস্থায় নতুন রিপোজিটরি তৈরির অনুমোদিত সুবিধা নেই।  
+২. প্রবেশাধিকার দেওয়ার পর খুশি শুধু `feat/education-m001-foundation` নামে কাজের শাখায় কাজ শুরু করবেন; মূল শাখায় সরাসরি পরিবর্তন নয়।  
+৩. খুশি প্রতিক্রিয়াশীল শিক্ষা অ্যাপের নমুনা তৈরি করবেন এবং উইজেট যুক্ত করার জায়গাগুলো নথিভুক্ত করবেন। তথ্য-চুক্তি অনুমোদনের পর নিজস্ব উইজেট ও ওয়ালপেপারের কাজ শুরু হবে।  
+৪. ChatGPT CORE-এর এপিআই, নিরাপত্তা ও তথ্য-সীমার চুক্তি তৈরি এবং সংযোগের স্বাধীন পর্যালোচনা করবে।  
+৫. প্রকল্প-মালিকের স্পষ্ট অনুমতি ছাড়া অর্থপ্রদত্ত সেবা, রিপোজিটরি প্রকাশ্য করা, সংযুক্তিকরণ, প্রকাশ বা উৎপাদন-পরিবেশে চালু করা যাবে না।
